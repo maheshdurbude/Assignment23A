@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Toggler</title>
+    <style>
+        .container{
+                  margin: auto;
+                  border: 1px solid #000;
+                  width: 300px;
+                  margin: 0 auto;
+                  padding: 20px 25px;
+                  border-radius: 5px;
+                  text-align: center;
+                  background-color:whitesmoke;
+        }
+        .ico-toggle-password{
+           height: 30px;
+           cursor: pointer;
+         }
+
+        .input-password{
+            padding: 5px 10px;
+            font-size: 20px;
+            border: none;
+            background-color:whitesmoke ;
+        }
+        .input-password:focus {
+            outline: none;
+        }
+        .input-password-container{
+          border: 1px solid black;
+          width: fit-content;
+          display: flex;
+          align-items: center;
+          padding: 5px 10px;
+          border-radius: 50px;
+          overflow: hidden;  
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Password Toggler</h1>
+    <div class="input-password-container">
+    <input type="password" class="input-password" id="input-password"/>
+    <img src="show.png" class="ico-toggle-password" onclick="togglePassword()" id="ico-toggle-password"/>
+    </div>
+    </div>
+    <script>
+        function togglePassword() {
+            const imgElement = document.getElementById("ico-toggle-password");
+            const inputElement = document.getElementById("input-password");
+             const isShow = imgElement.src.includes("show.png");
+             inputElement.type = isShow ? "text" : "password";
+             imgElement.src = isShow ? "hide.png" : "show.png";
+        }
+    </script>
+</body>
+</html>
